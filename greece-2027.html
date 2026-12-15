@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greece 2027 · Nafplio, Athens &amp; the Greek Isles · Sep–Oct 2027</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<meta name="theme-color" content="#0F2330" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>
+/* ==========================================================================
+   THE TRIP DATA — edit prices and options here and the page follows.
+   - nafplioChoice: the id of the Nafplio place that goes into the costs.
+   - total: a number in £, or null for "to confirm".
+   Prices are Airbnb totals for 4 guests, checked Tue 15 Dec 2026.
+   ========================================================================== */
+var TRIP = {
+  checked: 'Tue 15 Dec 2026',
+  nafplioChoice: 'deluxe',
+  nafplio: [
+    { id:'deluxe',   name:'Deluxe 2-bedroom Apt in the heart of Nafplion', area:'Nafplio · old town',
+      beds:'2 bed · 2 queen beds · 2 bath', rating:'4.98', reviews:122, total:953,  freeCancel:true,
+      badge:'Suggested', url:'https://www.airbnb.co.uk/rooms/28823444' },
+    { id:'tsigkos',  name:'Tsigkos Castle View Nafplio', area:'Nafplio · castle view',
+      beds:'2 bed · 3 beds · 2 bath', rating:'4.95', reviews:65, total:773, freeCancel:true,
+      badge:'Best value', url:'https://www.airbnb.co.uk/rooms/1216583471695007101' },
+    { id:'downtown', name:'Downtown Apartment Nafplia', area:'Nafplio · in town',
+      beds:'2 bed · 3 beds · 2 bath', rating:'5.0', reviews:54, total:813, freeCancel:true,
+      url:'https://www.airbnb.co.uk/rooms/1207133446050263315' },
+    { id:'alivio',   name:'Alivio Lux 3 Bedroom Residence', area:'Nafplio',
+      beds:'3 bed · 3 king beds · 3 bath', rating:'5.0', reviews:33, total:1004, freeCancel:false,
+      url:'https://www.airbnb.co.uk/rooms/1189711127226114214' },
+    { id:'melissaki',name:'Melissaki Villas on a hill', area:'Pyrgiotika · out of town',
+      beds:'3 bed · 4 beds · 2 bath', rating:'4.95', reviews:120, total:1144, freeCancel:true,
+      url:'https://www.airbnb.co.uk/rooms/19795428' },
+    { id:'apia',     name:'Apia Villas – HERA, private pool', area:'Tolo · by the beach',
+      beds:'2 bed · 4 beds · 2 bath · private pool', rating:'5.0', reviews:16, total:1532, freeCancel:true,
+      url:'https://www.airbnb.co.uk/rooms/1181064800004102860' }
+  ],
+  nafplioDates: { check_in:'2027-09-26', check_out:'2027-09-30', nights:4 },
+  athens: {
+    name:'THE EDGE Athens Chic Getaway', area:'Kallithea · between the centre and Piraeus',
+    beds:'2 bed · 3 beds · 2 bath · sleeps 6 · seasonal rooftop pool', rating:'4.59', reviews:34, total:628,
+    url:'https://www.airbnb.co.uk/rooms/944784525567548773', check_in:'2027-09-30', check_out:'2027-10-03', nights:3
+  },
+  /* The costs table. "from" pulls the figure from above; otherwise use total. */
+  costs: [
+    { label:'Nafplio',  from:'nafplio', detail:'26–30 Sep · 4 nights' },
+    { label:'Athens flat', from:'athens', detail:'THE EDGE, Kallithea · 30 Sep – 3 Oct · 3 nights' },
+    { label:'Cruise', total:null, detail:'Scarlet Lady · Sea Terrace × 2 cabins' },
+    { label:'Hire car', total:null, detail:'Athens airport · 26–30 Sep' },
+    { label:'Flights', total:null, detail:'Out Sun 26 Sep · home Sun 10 Oct · not via Dublin' }
+  ]
+};
+</script>
+<style>
+  :root{
+    --harbour:#0F2330; --harbour-2:#14303F; --harbour-3:#1B3C4D; --paper:#F3EEE0;
+    --brass:#E8B04B; --tide:#5FB0C4; --foam:#F4F0E6; --mist:#90A6B0;
+    --line:rgba(244,240,230,.12); --line-strong:rgba(244,240,230,.22);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--harbour);color:var(--foam);font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  a{color:var(--tide)}
+  .triplink{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tide);text-decoration:none;padding:14px 22px 0;max-width:760px;margin:0 auto}
+
+  /* proposal banner */
+  .proposal{max-width:760px;margin:14px auto 0;padding:0 22px}
+  .proposal div{display:flex;gap:12px;align-items:center;border:1px solid var(--brass);background:rgba(232,176,75,.1);border-radius:12px;padding:11px 15px}
+  .proposal .pill{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--harbour);background:var(--brass);border-radius:100px;padding:4px 10px}
+  .proposal p{margin:0;font-size:13.5px;color:var(--foam);line-height:1.45}
+
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tide);margin:0 0 10px}
+  header{padding:34px 0 40px;position:relative;overflow:hidden}
+  .compass{position:absolute;right:-60px;top:-30px;width:240px;height:240px;border-radius:50%;border:1px solid var(--line);opacity:.5}
+  .compass::after{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed var(--line)}
+  h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(34px,8vw,58px);line-height:1.02;letter-spacing:-.01em;margin:0 0 18px}
+  h1 .arrow{color:var(--brass);font-weight:400}
+  h1 small{display:block;font-size:.5em;color:var(--mist);margin-top:8px;font-weight:400}
+  .dates{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mist);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:26px}
+  .dates b{color:var(--foam);font-weight:500}
+  .crew{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+  .crew span{font-size:13px;border:1px solid var(--line-strong);border-radius:100px;padding:5px 13px;color:var(--mist)}
+  .crew span b{color:var(--foam);font-weight:600}
+  .board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .tile{background:var(--harbour-2);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;display:block}
+  .tile .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tide);margin-bottom:10px}
+  .tile .time{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:26px;color:var(--brass);line-height:1}
+  .tile .sub{font-size:13px;color:var(--mist);margin-top:7px}
+
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  .s-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .s-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--brass);padding-top:4px}
+  h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(24px,5vw,34px);margin:0;letter-spacing:-.01em}
+  .s-sub{color:var(--mist);font-size:15px;margin:4px 0 24px}
+  .s-sub b{color:var(--foam);font-weight:600}
+  .editme{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--tide);margin-top:16px}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--harbour-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--harbour);background:var(--tide);border-radius:100px;padding:3px 9px;margin-bottom:11px}
+  .card h3{margin:0 0 5px;font-size:16.5px;font-weight:600}
+  .card p{margin:0;color:var(--mist);font-size:14px}
+  .card p b{color:var(--foam);font-weight:600}
+
+  .note{margin-top:12px;font-size:13.5px;color:var(--foam);background:var(--harbour-2);border-left:2px solid var(--brass);padding:9px 13px;border-radius:0 8px 8px 0}
+  .note b{color:var(--foam)}
+  .fineprint{font-size:13px;color:var(--mist);margin:16px 0 0}
+  .fineprint b{color:var(--foam);font-weight:600}
+
+  /* timeline */
+  .phase{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tide);margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .phase:first-of-type{margin-top:4px}
+  .phase span{color:var(--brass);letter-spacing:.06em}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:14px;padding-bottom:18px}
+  .tl li::before{content:"";position:absolute;left:19.5px;top:42px;bottom:2px;width:1px;background:var(--line-strong)}
+  .tl li:last-child{padding-bottom:4px}
+  .tl li:last-child::before{display:none}
+  .ico{width:40px;height:40px;border-radius:50%;background:var(--harbour-2);border:1px solid var(--line-strong);display:grid;place-items:center}
+  .ico svg{width:20px;height:20px;display:block}
+  .ico.fly{color:var(--foam)}
+  .ico.drive{color:var(--tide)}
+  .ico.stay{color:var(--brass)}
+  .ico.ship{color:var(--tide);border-color:rgba(95,176,196,.45)}
+  .tl .when{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--brass);letter-spacing:.04em;padding-top:2px}
+  .tl b{display:block;font-size:15.5px;font-weight:600;color:var(--foam);line-height:1.35;margin-top:1px}
+  .tl .what span{display:block;font-size:13.5px;color:var(--mist);margin-top:3px;line-height:1.5}
+  .tl .what span.flag{display:inline-block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(232,176,75,.45);border-radius:100px;padding:2px 9px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 20px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mist)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend svg{width:15px;height:15px}
+
+  /* stays */
+  .tierlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:22px 0 2px}
+  .tierlabel small{color:var(--mist);letter-spacing:.04em;text-transform:none}
+  .hotels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .hotel{background:var(--harbour-2);border:1px solid var(--line);border-radius:14px;padding:15px 17px 14px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+  .hotel.chosen{border-color:var(--brass)}
+  .hotel .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-radius:100px;padding:3px 9px;color:var(--harbour);background:var(--tide)}
+  .badge.sugg{background:var(--brass)}
+  .badge.tbc{background:transparent;color:var(--brass);border:1px dashed var(--brass)}
+  .badge.prop{background:transparent;color:var(--mist);border:1px solid var(--line-strong)}
+  .hotel h4{margin:0;font-size:15.5px;font-weight:600;color:var(--foam);line-height:1.25}
+  .hotel .harea{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tide)}
+  .hotel .hdesc{font-size:13px;color:var(--mist);margin:3px 0 0}
+  .hotel .hdesc b{color:var(--foam);font-weight:600}
+  .hotel .money{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace}
+  .hotel .money .tot{font-size:19px;font-weight:600;color:var(--brass)}
+  .hotel .money .half{font-size:12.5px;color:var(--mist)}
+  .hotel .money .half b{color:var(--foam);font-weight:500}
+  .hotel .hmeta{margin-top:9px;display:flex;flex-wrap:wrap;gap:7px 11px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .hotel .hscore{color:var(--foam);background:var(--harbour-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .hotel .fc{color:var(--tide)}
+  .hotel .hlink{margin-left:auto;color:var(--tide);text-decoration:none}
+  .hotel .hlink:hover{color:var(--foam)}
+  .pick{margin-top:10px;font:inherit;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tide);background:transparent;border:1px solid rgba(95,176,196,.45);border-radius:9px;padding:9px 12px;cursor:pointer;min-height:40px}
+  .pick:hover{color:var(--foam);border-color:var(--foam)}
+  .hotel.chosen .pick{color:var(--harbour);background:var(--brass);border-color:var(--brass);font-weight:600;cursor:default}
+  .resetpick{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--tide);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+
+  /* cruise feature */
+  .cruise{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--harbour-2)}
+  .cruise-art{line-height:0;border-bottom:1px solid var(--line)}
+  .cruise-art svg{display:block;width:100%;height:auto}
+  .cruise-body{padding:22px 22px 24px}
+  .cruise-body .est{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tide)}
+  .cruise-body h3{font-family:"Fraunces",serif;font-weight:600;font-size:24px;margin:6px 0 12px;letter-spacing:-.01em}
+  .cruise-body p{margin:0 0 12px;color:var(--mist);font-size:14.5px}
+  .cruise-body p b{color:var(--foam);font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:4px 0 14px}
+  .field .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:3px}
+  .field .v{font-size:15px;font-weight:500;color:var(--foam)}
+  .field .v.mono{font-family:"IBM Plex Mono",monospace;font-size:13.5px;word-break:break-all}
+  .itin{margin-top:8px;border-top:1px solid var(--line)}
+  .iday{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .iday .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--brass);line-height:1.35}
+  .iday .when small{display:block;color:var(--mist);font-size:10.5px;letter-spacing:.06em}
+  .iday .port b{font-size:15px;color:var(--foam);font-weight:600}
+  .iday .port span{display:block;font-size:13px;color:var(--mist);margin-top:2px}
+  .btn{display:inline-block;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--harbour);background:var(--tide);border-radius:10px;padding:11px 16px}
+  .btn:hover{background:var(--foam)}
+
+  /* checklist */
+  .ck-group{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tide);margin:24px 0 4px}
+  .ck-group:first-of-type{margin-top:4px}
+  .ck{position:relative;display:grid;grid-template-columns:24px 1fr;gap:13px;align-items:start;padding:13px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .ck input{position:absolute;opacity:0;width:0;height:0;margin:0}
+  .ck .box{width:21px;height:21px;border:2px solid var(--line-strong);border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:background .15s,border-color .15s}
+  .ck:hover .box{border-color:var(--mist)}
+  .ck input:checked + .box{background:var(--brass);border-color:var(--brass)}
+  .ck input:checked + .box::after{content:"✓";color:var(--harbour);font-size:13px;font-weight:700;line-height:1}
+  .ck input:focus-visible + .box{outline:2px solid var(--tide);outline-offset:2px}
+  .ck-body{font-size:14.5px;color:var(--mist);line-height:1.5}
+  .ck-body b{color:var(--foam);font-weight:600}
+  .ck input:checked ~ .ck-body{opacity:.45;text-decoration:line-through;text-decoration-color:var(--line-strong)}
+
+  /* money ledger */
+  .ledger{margin-top:8px;border-top:1px solid var(--line)}
+  .lhead,.lrow{display:grid;grid-template-columns:1fr 96px 104px;gap:4px 14px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .lhead{padding:8px 2px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+  .lhead span+span{text-align:right}
+  .lrow .li b{color:var(--foam);font-weight:600;font-size:14.5px}
+  .lrow .li span{display:block;font-size:12.5px;color:var(--mist);margin-top:2px;line-height:1.45}
+  .amt{font-family:"IBM Plex Mono",monospace;text-align:right;font-size:14.5px;font-weight:500;color:var(--foam);white-space:nowrap}
+  .amt.half{color:var(--brass)}
+  .amt .k{display:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);font-weight:400}
+  .lrow.todo .li b{color:var(--mist);font-weight:500}
+  .lrow.todo .amt{color:var(--mist)}
+
+  .settle{margin-top:24px;background:var(--harbour-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px}
+  .settle .slbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tide);margin-bottom:14px}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 18px}
+  .sitem .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:4px}
+  .sitem .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--foam);line-height:1.1}
+  .sitem .v.br{color:var(--brass)}
+  .sitem .s{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mist);margin-top:3px}
+
+  footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
+  footer a{color:var(--tide);text-decoration:none}
+
+  @media (max-width:560px){
+    .board{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .hotels{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .sgrid{grid-template-columns:1fr}
+    .lhead{display:none}
+    .lrow{grid-template-columns:1fr 1fr;row-gap:7px}
+    .lrow .li{grid-column:1/-1}
+    .lrow .amt{text-align:left}
+    .lrow .amt.half{text-align:right}
+    .amt .k{display:block}
+    .compass{display:none}
+  }
+</style>
+</head>
+<body>
+<!-- Icons, drawn once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fly" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l1.6-4.4A2 2 0 0 1 8.5 6.2h7a2 2 0 0 1 1.9 1.4L19 12"/><rect x="3" y="12" width="18" height="5.5" rx="1.6"/><path d="M6 17.5V19.5M18 17.5V19.5"/><circle cx="7.3" cy="14.8" r=".6" fill="currentColor"/><circle cx="16.7" cy="14.8" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-stay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="11.6" r="1.8"/></g></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5h18l-2.4 4H5.4z"/><path d="M6 14.5V11h12v3.5M9 11V8h5.5v3"/><path d="M11 8V5.5"/><path d="M2.5 21.5c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8" stroke-width="1.3"/></g></symbol>
+</svg>
+
+<a href="index.html" class="triplink">← All trips</a>
+
+<div class="proposal" role="note">
+  <div><span class="pill">Proposal</span><p><b>Nothing booked yet.</b> This is the suggested plan for all four of us to agree. Prices were checked on 15 Dec 2026 and will move.</p></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="compass"></div>
+    <p class="eyebrow">The annual Greek trip · Sep–Oct 2027</p>
+    <h1>Greece 2027<small>Nafplio, Athens &amp; the Greek Isles</small></h1>
+    <div class="dates">
+      <span><b>Sun 26 Sep</b> – <b>Sun 10 Oct</b> 2027</span>
+      <span>14 nights</span>
+      <span>Virgin Voyages · Scarlet Lady</span>
+    </div>
+    <div class="crew">
+      <span><b>Robert</b> &amp; Suzanne</span>
+      <span><b>SO</b> &amp; Emily</span>
+      <span>all four, the whole way</span>
+    </div>
+    <div class="board">
+      <a class="tile" href="#nafplio">
+        <div class="lbl">Nafplio</div>
+        <div class="time">4 nights</div>
+        <div class="sub">26–30 Sep · with a hire car</div>
+      </a>
+      <a class="tile" href="#athens">
+        <div class="lbl">Athens</div>
+        <div class="time">3 nights</div>
+        <div class="sub">30 Sep – 3 Oct · Kallithea</div>
+      </a>
+      <a class="tile" href="#cruise">
+        <div class="lbl">At sea</div>
+        <div class="time">7 nights</div>
+        <div class="sub">3–10 Oct · from Piraeus</div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- DAY BY DAY -->
+<section id="days">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><h2>Day by day</h2></div>
+    <p class="s-sub">Fly into Athens and straight down to the Peloponnese, back up to the city for three nights, then a week round the islands and back to Piraeus.</p>
+    <div class="legend">
+      <span><svg style="color:var(--foam)"><use href="#i-fly"/></svg>Flight</span>
+      <span><svg style="color:var(--tide)"><use href="#i-drive"/></svg>Drive</span>
+      <span><svg style="color:var(--brass)"><use href="#i-stay"/></svg>Stay</span>
+      <span><svg style="color:var(--tide)"><use href="#i-ship"/></svg>Ship</span>
+    </div>
+
+    <p class="phase">Nafplio <span>4 nights · 26–30 Sep</span></p>
+    <ol class="tl">
+      <li><div class="ico fly"><svg><use href="#i-fly"/></svg></div><div class="what"><div class="when">Sun 26 Sep</div><b>Fly to Athens</b><span>Flights to book, out on the 26th. Not via Dublin.</span></div></li>
+      <li><div class="ico drive"><svg><use href="#i-drive"/></svg></div><div class="what"><div class="when">Sun 26 Sep</div><b>Drive to Nafplio</b><span>Pick up the hire car at Athens airport. About 2 hours' drive down to Nafplio.</span></div></li>
+      <li><div class="ico stay"><svg><use href="#i-stay"/></svg></div><div class="what"><div class="when">Mon 27 – Wed 29 Sep</div><b>Nafplio</b><span>The old town and the Palamidi fortress, day trips to Epidaurus and Mycenae, and the local beaches: Arvanitia, Karathona and Tolo.</span></div></li>
+    </ol>
+
+    <p class="phase">Athens <span>3 nights · 30 Sep – 3 Oct</span></p>
+    <ol class="tl">
+      <li><div class="ico drive"><svg><use href="#i-drive"/></svg></div><div class="what"><div class="when">Thu 30 Sep</div><b>Nafplio → Athens</b><span>Drive back up, drop the car, check in to the Athens flat.</span></div></li>
+      <li><div class="ico stay"><svg><use href="#i-stay"/></svg></div><div class="what"><div class="when">Fri 1 – Sat 2 Oct</div><b>Athens</b><span>The Acropolis and Plaka, and Cape Sounion at sunset. The car's gone back by then, so Sounion is a tour, a taxi or the coastal bus.</span></div></li>
+    </ol>
+
+    <p class="phase">The cruise <span>7 nights · 3–10 Oct</span></p>
+    <ol class="tl">
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Sun 3 Oct</div><b>Board Scarlet Lady at Piraeus</b><span>Check out, taxi to the port. All aboard 16:00, sails 17:00.</span></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Mon 4 Oct</div><b>Santorini</b><span>08:00–19:00</span></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Tue 5 Oct</div><b>Chania (Souda Bay), Crete</b></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Wed 6 Oct</div><b>Ephesus (Kuşadası), Turkey</b><span class="flag">Non-EU port · check passports &amp; entry rules</span></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Thu 7 Oct</div><b>At sea</b></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Fri 8 – Sat 9 Oct</div><b>Mykonos · overnight</b></div></li>
+      <li><div class="ico ship"><svg><use href="#i-ship"/></svg></div><div class="what"><div class="when">Sun 10 Oct</div><b>Arrive Piraeus 06:30</b></div></li>
+      <li><div class="ico fly"><svg><use href="#i-fly"/></svg></div><div class="what"><div class="when">Sun 10 Oct</div><b>Fly home</b><span>Flights to book. Not via Dublin.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- NAFPLIO -->
+<section id="nafplio">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><h2>Nafplio · where to stay</h2></div>
+    <p class="s-sub"><b>Sun 26 → Thu 30 Sep</b> · 4 nights, 4 adults. Six places on the shortlist, all on Airbnb. Prices are totals for the four of us, with each couple's half underneath.</p>
+    <div class="hotels" id="nafplio-list"></div>
+    <p class="fineprint">Tap <b>Use in the costs</b> on any place to see the money with that one instead. It only changes what you see on your own phone. <button type="button" class="resetpick" id="nafplio-reset" hidden>Back to the suggested one</button></p>
+  </div>
+</section>
+
+<!-- ATHENS -->
+<section id="athens">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><h2>Athens · where to stay</h2></div>
+    <p class="s-sub"><b>Thu 30 Sep → Sun 3 Oct</b> · 3 nights, then a short taxi to the ship.</p>
+    <div class="hotels" style="grid-template-columns:1fr" id="athens-card"></div>
+    <div class="note">⚓ <b>Why Kallithea:</b> it sits between central Athens and Piraeus, so it's a short taxi to the ship on the Sunday and still easy into town for the Acropolis and Plaka.</div>
+  </div>
+</section>
+
+<!-- THE CRUISE -->
+<section id="cruise">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><h2>The cruise</h2></div>
+    <p class="s-sub">Sun 3 – Sun 10 Oct · seven nights round the Greek isles and over to Turkey, out and back from Piraeus, with an overnight in Mykonos.</p>
+    <div class="cruise">
+      <div class="cruise-art">
+        <svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An Aegean island at sunset with a cruise ship offshore">
+          <defs>
+            <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14303F"/><stop offset=".55" stop-color="#3d6b86"/><stop offset="1" stop-color="#e3b36d"/></linearGradient>
+            <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d96"/><stop offset="1" stop-color="#14303F"/></linearGradient>
+          </defs>
+          <rect width="760" height="200" fill="url(#gsky)"/>
+          <circle cx="560" cy="170" r="38" fill="#E8B04B" opacity=".9"/>
+          <circle cx="560" cy="170" r="62" fill="#E8B04B" opacity=".16"/>
+          <rect y="198" width="760" height="102" fill="url(#gsea)"/>
+          <rect x="540" y="200" width="40" height="96" fill="#E8B04B" opacity=".22"/>
+          <!-- island -->
+          <path d="M0 200V150c40-8 70-34 110-40s80 14 120 24 70 30 100 66z" fill="#1B3C4D"/>
+          <g fill="#F4F0E6">
+            <rect x="60" y="138" width="22" height="16"/><rect x="88" y="128" width="18" height="18"/><rect x="112" y="122" width="24" height="20"/>
+            <rect x="142" y="132" width="20" height="16"/><rect x="40" y="156" width="26" height="16"/><rect x="74" y="160" width="20" height="14"/>
+            <rect x="168" y="146" width="22" height="16"/><rect x="104" y="150" width="26" height="18"/><rect x="200" y="160" width="20" height="14"/>
+          </g>
+          <path d="M112 122a12 12 0 0 1 24 0z" fill="#2f7fd0"/>
+          <rect x="122" y="104" width="4" height="8" fill="#F4F0E6"/>
+          <g fill="#2f7fd0"><rect x="94" y="137" width="5" height="7"/><rect x="66" y="145" width="5" height="7"/><rect x="146" y="139" width="5" height="7"/></g>
+          <!-- ship -->
+          <g fill="#0F2330">
+            <path d="M330 214h180l-16 24a6 6 0 0 1-5 3H351a6 6 0 0 1-5-3z"/>
+            <path d="M362 214v-18h96l16 18z"/>
+            <rect x="378" y="184" width="62" height="12" rx="2"/>
+            <rect x="396" y="172" width="12" height="13"/>
+          </g>
+          <rect x="398" y="172" width="8" height="5" fill="#c8102e" opacity=".85"/>
+          <g stroke="#5FB0C4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round">
+            <line x1="250" y1="262" x2="305" y2="262"/><line x1="610" y1="250" x2="690" y2="250"/><line x1="430" y1="280" x2="500" y2="280"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cruise-body">
+        <span style="display:inline-flex;align-items:center;background:#fff;border-radius:9px;padding:7px 12px;margin-bottom:12px"><img src="img/virgin-voyages-logo.png" alt="Virgin Voyages" style="height:30px;width:auto;display:block"></span>
+        <div class="est">Virgin Voyages · proposed, not booked</div>
+        <h3>Scarlet Lady · Greek Isles, Turkey &amp; Mykonos Overnight</h3>
+        <div class="grid2">
+          <div class="field"><div class="k">Sails</div><div class="v">Sun 3 → Sun 10 Oct 2027</div></div>
+          <div class="field"><div class="k">Nights</div><div class="v">7 · round trip from Athens (Piraeus)</div></div>
+          <div class="field"><div class="k">Cabin</div><div class="v">Sea Terrace (balcony) × 2</div></div>
+          <div class="field"><div class="k">Price</div><div class="v"><span class="badge tbc">Price to confirm</span></div></div>
+          <div class="field"><div class="k">Voyage ID</div><div class="v mono">SC2710037NACK</div></div>
+          <div class="field"><div class="k">Highlight</div><div class="v">An overnight in Mykonos</div></div>
+        </div>
+        <p>Adults-only, with <b>tips, WiFi and the restaurants all included</b>, same as on Resilient Lady. <b>Santorini</b>, <b>Chania</b> on Crete, <b>Ephesus</b> over in Turkey, a sea day, then a night and a day in <b>Mykonos</b> before we're back in Piraeus.</p>
+        <div class="itin">
+          <div class="iday"><div class="when">Sun 3<small>Day 1</small></div><div class="port"><b>Athens (Piraeus)</b> · embark<span>All aboard 16:00 · sails 17:00</span></div></div>
+          <div class="iday"><div class="when">Mon 4<small>Day 2</small></div><div class="port"><b>Santorini</b>, Greece<span>08:00 – 19:00</span></div></div>
+          <div class="iday"><div class="when">Tue 5<small>Day 3</small></div><div class="port"><b>Chania (Souda Bay)</b>, Crete<span>times to confirm</span></div></div>
+          <div class="iday"><div class="when">Wed 6<small>Day 4</small></div><div class="port"><b>Ephesus (Kuşadası)</b>, Turkey<span>Non-EU port: check passports and entry rules</span></div></div>
+          <div class="iday"><div class="when">Thu 7<small>Day 5</small></div><div class="port"><b>At sea</b><span>a full sailing day</span></div></div>
+          <div class="iday"><div class="when">Fri 8<small>Day 6</small></div><div class="port"><b>Mykonos</b>, Greece<span>overnight aboard</span></div></div>
+          <div class="iday"><div class="when">Sat 9<small>Day 7</small></div><div class="port"><b>Mykonos</b>, Greece<span>second day in port · times to confirm</span></div></div>
+          <div class="iday"><div class="when">Sun 10<small>Day 8</small></div><div class="port"><b>Athens (Piraeus)</b> · home<span>arrives 06:30</span></div></div>
+        </div>
+        <a class="btn" href="https://www.virginvoyages.com/book/voyage-planner/choose-a-cabin/sea-terrace?currencyCode=GBP&amp;dateFrom=2027-09-01&amp;dateTo=2027-10-31&amp;packageCode=7NACK&amp;priceType=perCabin&amp;selectedPorts=ATH%2CJTR&amp;voyageId=SC2710037NACK" target="_blank" rel="noopener">See Sea Terrace prices →</a>
+        <p class="fineprint" style="margin-top:12px">Port times other than Santorini to confirm when it's booked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MONEY -->
+<section id="money">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><h2>The money</h2></div>
+    <p class="s-sub">Split down the middle, same as Rome: every total halves into what each couple pays. Only the two flats are priced so far, so this is the known part of it.</p>
+    <div class="ledger" id="ledger">
+      <div class="lhead"><span>Item</span><span>Total</span><span>Per couple</span></div>
+    </div>
+    <div class="settle">
+      <div class="slbl">Where it stands</div>
+      <div class="sgrid">
+        <div class="sitem"><div class="k">Priced so far</div><div class="v" id="sum-total">—</div><div class="s">for all four</div></div>
+        <div class="sitem"><div class="k">Per couple</div><div class="v br" id="sum-half">—</div><div class="s">each half</div></div>
+        <div class="sitem"><div class="k">Still to price</div><div class="v" id="sum-tbc">—</div><div class="s" id="sum-tbc-list"></div></div>
+      </div>
+    </div>
+    <p class="fineprint">Nothing here is a bill, and nothing's been paid. Once things are booked, this turns into the same paid-so-far tally as the Rome page.</p>
+  </div>
+</section>
+
+<!-- TO DO -->
+<section id="todo">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><h2>To do &amp; decide</h2></div>
+    <p class="s-sub">Nothing's booked. Tick them off as they're done (ticks are saved on your own phone).</p>
+
+    <p class="ck-group">Decide</p>
+    <label class="ck"><input type="checkbox" data-ck="agree"><span class="box"></span><span class="ck-body"><b>Agree the plan with SO &amp; Emily.</b></span></label>
+    <label class="ck"><input type="checkbox" data-ck="pick-nafplio"><span class="box"></span><span class="ck-body"><b>Pick the Nafplio place.</b> Six on the shortlist above; the deluxe apartment in the old town is the suggestion.</span></label>
+
+    <p class="ck-group">Book</p>
+    <label class="ck"><input type="checkbox" data-ck="cruise"><span class="box"></span><span class="ck-body"><b>Book the cruise.</b> 2 × Sea Terrace cabins on Scarlet Lady, Sun 3 – Sun 10 Oct.</span></label>
+    <label class="ck"><input type="checkbox" data-ck="athens"><span class="box"></span><span class="ck-body"><b>Book the Athens flat</b> for Thu 30 Sep – Sun 3 Oct.</span></label>
+    <label class="ck"><input type="checkbox" data-ck="car"><span class="box"></span><span class="ck-body"><b>Hire car</b> from Athens airport, Sun 26 – Thu 30 Sep. Decline the desk's excess cover: Robert already has an annual excess policy.</span></label>
+    <label class="ck"><input type="checkbox" data-ck="flights"><span class="box"></span><span class="ck-body"><b>Flights.</b> Out Sun 26 Sep, home Sun 10 Oct. <b>Not via Dublin.</b></span></label>
+
+    <p class="ck-group">Check</p>
+    <label class="ck"><input type="checkbox" data-ck="turkey"><span class="box"></span><span class="ck-body"><b>Passports and entry rules for Turkey</b> (Ephesus, Wed 6 Oct). It's the one non-EU stop.</span></label>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← All trips</a></p>
+    <p style="margin-top:6px">A proposal, not a booking. Edit it in the repo and it updates here. Drawn up Dec 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='greece2027:';
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function gbp(n){
+    var whole = Math.round(n*100)%100===0;
+    return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:whole?0:2,maximumFractionDigits:2});
+  }
+  function withDates(url,d){ return url+'?adults=4&check_in='+d.check_in+'&check_out='+d.check_out; }
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(KEY+k); localStorage.setItem(KEY+k,v); }catch(e){ return null; } }
+
+  var defaultChoice = TRIP.nafplioChoice;
+  var saved = store('nafplio');
+  if(saved && TRIP.nafplio.some(function(o){return o.id===saved;})) TRIP.nafplioChoice = saved;
+
+  function chosenNafplio(){
+    for(var i=0;i<TRIP.nafplio.length;i++) if(TRIP.nafplio[i].id===TRIP.nafplioChoice) return TRIP.nafplio[i];
+    return TRIP.nafplio[0];
+  }
+
+  function stayCard(o,d,opts){
+    var badges='';
+    if(o.badge) badges+='<span class="badge'+(o.badge==='Suggested'?' sugg':'')+'">'+esc(o.badge)+'</span>';
+    badges+='<span class="badge prop">Not booked</span>';
+    return '<div class="hotel'+(opts.chosen?' chosen':'')+'" data-id="'+esc(o.id||'')+'">'+
+      '<div class="badges">'+badges+'</div>'+
+      '<div class="harea">'+esc(o.area)+'</div>'+
+      '<h4>'+esc(o.name)+'</h4>'+
+      '<p class="hdesc"><b>'+esc(o.beds)+'</b></p>'+
+      '<div class="money"><span class="tot">'+gbp(o.total)+'</span><span class="half"><b>'+gbp(o.total/2)+'</b> a couple · '+d.nights+' nights</span></div>'+
+      '<div class="hmeta"><span class="hscore">'+esc(o.rating)+'★ · '+o.reviews+'</span>'+
+        (o.freeCancel?'<span class="fc">Free cancellation</span>':'')+
+        '<a class="hlink" href="'+esc(withDates(o.url,d))+'" target="_blank" rel="noopener">Airbnb →</a></div>'+
+      (opts.pick?'<button type="button" class="pick" data-pick="'+esc(o.id)+'">'+(opts.chosen?'✓ In the costs':'Use in the costs')+'</button>':'')+
+    '</div>';
+  }
+
+  function renderNafplio(){
+    document.getElementById('nafplio-list').innerHTML = TRIP.nafplio.map(function(o){
+      return stayCard(o,TRIP.nafplioDates,{pick:true,chosen:o.id===TRIP.nafplioChoice});
+    }).join('');
+    document.getElementById('nafplio-reset').hidden = (TRIP.nafplioChoice===defaultChoice);
+  }
+
+  function renderAthens(){
+    document.getElementById('athens-card').innerHTML = stayCard(TRIP.athens,TRIP.athens,{chosen:true});
+  }
+
+  function renderMoney(){
+    var rows='', sum=0, tbc=[];
+    TRIP.costs.forEach(function(c){
+      var total=c.total, detail=c.detail, label=c.label;
+      if(c.from==='nafplio'){ var n=chosenNafplio(); total=n.total; label='Nafplio · '+n.name; }
+      if(c.from==='athens'){ total=TRIP.athens.total; }
+      var known = (typeof total==='number');
+      if(known) sum+=total; else tbc.push(c.label);
+      rows+='<div class="lrow'+(known?'':' todo')+'">'+
+        '<div class="li"><b>'+esc(label)+'</b><span>'+esc(detail)+'</span></div>'+
+        '<div class="amt"><span class="k">Total</span>'+(known?gbp(total):'<span class="badge tbc">TBC</span>')+'</div>'+
+        '<div class="amt half"><span class="k">Per couple</span>'+(known?gbp(total/2):'<span class="badge tbc">TBC</span>')+'</div>'+
+      '</div>';
+    });
+    var ledger=document.getElementById('ledger');
+    ledger.querySelectorAll('.lrow').forEach(function(r){r.remove();});
+    ledger.insertAdjacentHTML('beforeend',rows);
+    document.getElementById('sum-total').textContent=gbp(sum);
+    document.getElementById('sum-half').textContent=gbp(sum/2);
+    document.getElementById('sum-tbc').textContent=tbc.length+' items';
+    document.getElementById('sum-tbc-list').textContent=tbc.join(' · ').toLowerCase();
+  }
+
+  function choose(id){
+    TRIP.nafplioChoice=id;
+    if(id===defaultChoice){ try{ localStorage.removeItem(KEY+'nafplio'); }catch(e){} } else store('nafplio',id);
+    renderNafplio(); renderMoney();
+  }
+
+  document.getElementById('nafplio-list').addEventListener('click',function(e){
+    var b=e.target.closest('[data-pick]'); if(b) choose(b.getAttribute('data-pick'));
+  });
+  document.getElementById('nafplio-reset').addEventListener('click',function(){ choose(defaultChoice); });
+
+  renderNafplio(); renderAthens(); renderMoney();
+
+  document.querySelectorAll('.ck input[data-ck]').forEach(function(cb){
+    var k='ck:'+cb.dataset.ck, v=store(k);
+    if(v==='1') cb.checked=true;
+    if(v==='0') cb.checked=false;
+    cb.addEventListener('change',function(){ store(k, cb.checked?'1':'0'); });
+  });
+})();
+</script>
+</body>
+</html>
