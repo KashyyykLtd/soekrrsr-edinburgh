@@ -17,7 +17,9 @@
    - total: a number in £, or null for "to confirm".
    Prices are Airbnb totals for 4 guests, checked Tue 15 Dec 2026.
    Cruise, car and flights were checked Wed 16 Dec 2026 (estimates, not quotes).
-   - own: 'rs' or 'so' puts a row on one couple only, instead of halving it.
+   - Everything is pooled and split 50/50 between the couples, flights included.
+     payer: who is expected to pay it up front ('rs', 'so', or 'each' for half each);
+     the cash-up at the end evens it out.
    ========================================================================== */
 var TRIP = {
   checked: 'Tue 15 Dec 2026',
@@ -50,12 +52,12 @@ var TRIP = {
   },
   /* The costs table. "from" pulls the figure from above; otherwise use total. */
   costs: [
-    { label:'Nafplio',  from:'nafplio', detail:'26–30 Sep · 4 nights' },
-    { label:'Athens flat', from:'athens', detail:'THE EDGE, Kallithea · 30 Sep – 3 Oct · 3 nights' },
-    { label:'Cruise', total:6116, detail:'Scarlet Lady · Sea Terrace × 2 cabins · £1,529 pp, cruise only (UK agent, 16 Dec). Two guarantee Sea Terraces would be £5,756' },
-    { label:'Hire car', total:205, detail:'Athens airport, 26–30 Sep, back to the airport · Focus estate or similar, automatic, room for four cases (Kayak, 16 Dec)' },
-    { label:'Flights · Robert & Suzanne', own:'rs', total:950, detail:'BA from Belfast City via Heathrow · out Sun 26 Sep 06:30, in Athens 15:55 · home Sun 10 Oct 13:20 · ~£830 for two plus ~£120 for hold bags (16 Dec)' },
-    { label:'Flights · SO & Emily', own:'so', total:1630, detail:'Buffalo via Newark or Washington on United · out Sat 25 Sep, in Athens Sun 26 · ~US$2,160 for two (16 Dec)' }
+    { label:'Nafplio',  from:'nafplio', payer:'rs', detail:'26–30 Sep · 4 nights' },
+    { label:'Athens flat', from:'athens', payer:'rs', detail:'THE EDGE, Kallithea · 30 Sep – 3 Oct · 3 nights' },
+    { label:'Cruise', total:6116, payer:'each', detail:'Scarlet Lady · Sea Terrace × 2 cabins · £1,529 pp, cruise only (UK agent, 16 Dec). Two guarantee Sea Terraces would be £5,756. Each couple books its own cabin' },
+    { label:'Hire car', total:205, payer:'rs', detail:'Athens airport, 26–30 Sep, back to the airport · Focus estate or similar, automatic, room for four cases (Kayak, 16 Dec)' },
+    { label:'Flights · Robert & Suzanne', payer:'rs', total:950, detail:'BA from Belfast City via Heathrow · out Sun 26 Sep 06:30, in Athens 15:55 · home Sun 10 Oct 13:20 · ~£830 for two plus ~£120 for hold bags (16 Dec)' },
+    { label:'Flights · SO & Emily', payer:'so', total:1630, detail:'Buffalo via Newark or Washington on United · out Sat 25 Sep, in Athens Sun 26 · ~US$2,160 for two (16 Dec)' }
   ]
 };
 </script>
@@ -427,19 +429,21 @@ var TRIP = {
 <section id="money">
   <div class="wrap">
     <div class="s-head"><span class="s-num">05</span><h2>The money</h2></div>
-    <p class="s-sub">Split down the middle, same as Rome: the shared things halve into what each couple pays, and each couple's flights are their own. Cruise, car and flights are estimates from 16 Dec 2026, not quotes.</p>
+    <p class="s-sub">Everything goes in one pot, flights included, and each couple pays exactly half. Robert pays the flats and the car, SO pays the transatlantic flights, each couple books its own cruise cabin, and we cash up at the end so it comes out even. Cruise, car and flights are estimates from 16 Dec 2026, not quotes.</p>
     <div class="ledger" id="ledger">
-      <div class="lhead"><span>Item</span><span>Total</span><span>Per couple</span></div>
+      <div class="lhead"><span>Item</span><span>Total</span><span>Paid by</span></div>
     </div>
     <div class="settle">
       <div class="slbl">Where it stands</div>
       <div class="sgrid">
         <div class="sitem"><div class="k">All in, estimated</div><div class="v" id="sum-total">—</div><div class="s">for all four</div></div>
-        <div class="sitem"><div class="k">Robert &amp; Suzanne</div><div class="v br" id="sum-rs">—</div><div class="s">half the shared, plus own flights</div></div>
-        <div class="sitem"><div class="k">SO &amp; Emily</div><div class="v br" id="sum-so">—</div><div class="s">half the shared, plus own flights</div></div>
+        <div class="sitem"><div class="k">Each couple's share</div><div class="v br" id="sum-half">—</div><div class="s">half of everything</div></div>
+        <div class="sitem"><div class="k">Cash-up</div><div class="v br" id="sum-cash">—</div><div class="s" id="sum-cash-who"></div></div>
+        <div class="sitem"><div class="k">Robert &amp; Suzanne pay</div><div class="v" id="sum-rs">—</div><div class="s">up front</div></div>
+        <div class="sitem"><div class="k">SO &amp; Emily pay</div><div class="v" id="sum-so">—</div><div class="s">up front</div></div>
       </div>
     </div>
-    <p class="fineprint">Nothing here is a bill, and nothing's been paid. Once things are booked, this turns into the same paid-so-far tally as the Rome page.</p>
+    <p class="fineprint">Nothing here is a bill, and nothing's been paid. The cash-up is worked out on the estimates, so it'll move as things get booked at real prices.</p>
   </div>
 </section>
 
@@ -520,26 +524,31 @@ var TRIP = {
   }
 
   function renderMoney(){
-    var rows='', sum=0, rs=0, so=0, tbc=[], WHO={rs:'R&S',so:'SO&E'};
+    var rows='', sum=0, rs=0, so=0, tbc=[], WHO={rs:'R&S',so:'SO&E',each:'Half each'};
     TRIP.costs.forEach(function(c){
       var total=c.total, detail=c.detail, label=c.label;
       if(c.from==='nafplio'){ var n=chosenNafplio(); total=n.total; label='Nafplio · '+n.name; }
       if(c.from==='athens'){ total=TRIP.athens.total; }
       var known = (typeof total==='number');
-      if(known){ sum+=total; if(c.own==='rs') rs+=total; else if(c.own==='so') so+=total; else { rs+=total/2; so+=total/2; } } else tbc.push(c.label);
-      var half = !known ? '<span class="badge tbc">TBC</span>' : (c.own ? esc(WHO[c.own])+' '+gbp(total) : gbp(total/2));
+      if(known){ sum+=total; if(c.payer==='rs') rs+=total; else if(c.payer==='so') so+=total; else { rs+=total/2; so+=total/2; } } else tbc.push(c.label);
+      var half = esc(WHO[c.payer]||'Half each');
       rows+='<div class="lrow'+(known?'':' todo')+'">'+
         '<div class="li"><b>'+esc(label)+'</b><span>'+esc(detail)+'</span></div>'+
         '<div class="amt"><span class="k">Total</span>'+(known?gbp(total):'<span class="badge tbc">TBC</span>')+'</div>'+
-        '<div class="amt half"><span class="k">Per couple</span>'+half+'</div>'+
+        '<div class="amt half"><span class="k">Paid by</span>'+half+'</div>'+
       '</div>';
     });
     var ledger=document.getElementById('ledger');
     ledger.querySelectorAll('.lrow').forEach(function(r){r.remove();});
     ledger.insertAdjacentHTML('beforeend',rows);
     document.getElementById('sum-total').textContent=gbp(sum);
-    document.getElementById('sum-rs').textContent='≈ '+gbp(Math.round(rs));
-    document.getElementById('sum-so').textContent='≈ '+gbp(Math.round(so));
+    document.getElementById('sum-half').textContent=gbp(sum/2);
+    document.getElementById('sum-rs').textContent=gbp(rs);
+    document.getElementById('sum-so').textContent=gbp(so);
+    var diff=(rs-so)/2;
+    document.getElementById('sum-cash').textContent=gbp(Math.abs(diff));
+    document.getElementById('sum-cash-who').textContent = Math.abs(diff)<0.005 ? 'all square' :
+      (diff>0 ? 'SO & Emily → Robert & Suzanne' : 'Robert & Suzanne → SO & Emily');
   }
 
   function choose(id){
