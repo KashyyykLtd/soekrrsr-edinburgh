@@ -4,6 +4,7 @@ A multi-trip site. The home page (`index.html`) is a menu; each trip is its own 
 
 - **The Fife Run** (Sep 2026) — `fife.html`
 - **Rome, Barcelona & the Med** (May 2027) — `rome-med.html`
+- **Greece 2027** (Sep–Oct 2027, proposal) — `greece-2027.html`
 
 No build step, no framework — plain self-contained HTML pages that share the `img/` folder
 and `favicon.svg`. Edit a file, push, and the site updates.
