@@ -23,6 +23,7 @@
    ========================================================================== */
 var TRIP = {
   checked: 'Tue 15 Dec 2026',
+  gbpPerUsd: 0.755, /* for the dollar figures in "Where it stands" (16 Dec 2026) */
   nafplioChoice: 'deluxe',
   nafplio: [
     { id:'deluxe',   name:'Deluxe 2-bedroom Apt in the heart of Nafplion', area:'Nafplio · old town',
@@ -225,6 +226,11 @@ var TRIP = {
   .sitem .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:4px}
   .sitem .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--foam);line-height:1.1}
   .sitem .v.br{color:var(--brass)}
+  .settleline{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .settleline .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:5px}
+  .settleline .v{font-family:"Fraunces",serif;font-size:clamp(19px,4.4vw,25px);font-weight:500;color:var(--foam);letter-spacing:-.01em;line-height:1.25}
+  .settleline .v b{color:var(--brass);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:.86em}
+  .settleline p{margin:9px 0 0;font-size:13.5px;color:var(--mist)}
   .sitem .s{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mist);margin-top:3px}
 
   footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
@@ -436,14 +442,17 @@ var TRIP = {
     <div class="settle">
       <div class="slbl">Where it stands</div>
       <div class="sgrid">
-        <div class="sitem"><div class="k">All in, estimated</div><div class="v" id="sum-total">—</div><div class="s">for all four</div></div>
-        <div class="sitem"><div class="k">Each couple's share</div><div class="v br" id="sum-half">—</div><div class="s">half of everything</div></div>
-        <div class="sitem"><div class="k">Cash-up</div><div class="v br" id="sum-cash">—</div><div class="s" id="sum-cash-who"></div></div>
-        <div class="sitem"><div class="k">Robert &amp; Suzanne pay</div><div class="v" id="sum-rs">—</div><div class="s">up front</div></div>
-        <div class="sitem"><div class="k">SO &amp; Emily pay</div><div class="v" id="sum-so">—</div><div class="s">up front</div></div>
+        <div class="sitem"><div class="k">All in, estimated</div><div class="v" id="sum-total">—</div><div class="s" id="sum-total-usd"></div></div>
+        <div class="sitem"><div class="k">SO &amp; Emily pay</div><div class="v" id="sum-so">—</div><div class="s" id="sum-so-usd"></div></div>
+        <div class="sitem"><div class="k">R&amp;S pay</div><div class="v" id="sum-rs">—</div><div class="s" id="sum-rs-usd"></div></div>
+      </div>
+      <div class="settleline">
+        <div class="k" id="sum-half">—</div>
+        <div class="v" id="sum-cash">—</div>
+        <p>Worked out on the estimates, so it moves as things get booked at real prices.</p>
       </div>
     </div>
-    <p class="fineprint">Nothing here is a bill, and nothing's been paid. The cash-up is worked out on the estimates, so it'll move as things get booked at real prices.</p>
+    <p class="fineprint">Dollars at roughly £0.755 to the dollar (16 Dec 2026). Nothing here is a bill, and nothing's been paid. Once things are booked, this turns into the same paid-so-far tally as the Rome page.</p>
   </div>
 </section>
 
@@ -542,13 +551,16 @@ var TRIP = {
     ledger.querySelectorAll('.lrow').forEach(function(r){r.remove();});
     ledger.insertAdjacentHTML('beforeend',rows);
     document.getElementById('sum-total').textContent=gbp(sum);
-    document.getElementById('sum-half').textContent=gbp(sum/2);
+    function usd(n){ return '≈ US$'+Math.round(n/TRIP.gbpPerUsd).toLocaleString('en-GB'); }
+    document.getElementById('sum-total-usd').textContent=usd(sum);
     document.getElementById('sum-rs').textContent=gbp(rs);
+    document.getElementById('sum-rs-usd').textContent=usd(rs);
     document.getElementById('sum-so').textContent=gbp(so);
-    var diff=(rs-so)/2;
-    document.getElementById('sum-cash').textContent=gbp(Math.abs(diff));
-    document.getElementById('sum-cash-who').textContent = Math.abs(diff)<0.005 ? 'all square' :
-      (diff>0 ? 'SO & Emily → Robert & Suzanne' : 'Robert & Suzanne → SO & Emily');
+    document.getElementById('sum-so-usd').textContent=usd(so);
+    document.getElementById('sum-half').textContent='Half each = '+gbp(sum/2)+' · '+usd(sum/2).replace('≈ ','');
+    var diff=(rs-so)/2, amt='<b>'+esc(gbp(Math.abs(diff)))+'</b> <span style="color:var(--mist)">('+esc(usd(Math.abs(diff)).replace('≈ ',''))+')</span>';
+    document.getElementById('sum-cash').innerHTML = Math.abs(diff)<0.005 ? 'All square' :
+      (diff>0 ? 'SO &amp; Emily owe Robert &amp; Suzanne ' : 'Robert &amp; Suzanne owe SO &amp; Emily ')+amt;
   }
 
   function choose(id){
