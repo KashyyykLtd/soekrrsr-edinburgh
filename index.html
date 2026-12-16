@@ -69,42 +69,57 @@
 
     <a class="trip" href="fife.html">
       <div class="media">
-        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edinburgh's castle and Arthur's Seat at dusk above the Firth of Forth">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edinburgh's castle on a misty Scottish evening on the left, a whitewashed Greek island in the sun on the right, joined by a flight path">
           <defs>
-            <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#14303F"/><stop offset=".55" stop-color="#4a5a70"/><stop offset="1" stop-color="#d99c5e"/>
+            <linearGradient id="fsky" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2a4458"/><stop offset=".45" stop-color="#4f6478"/><stop offset=".7" stop-color="#b9906a"/><stop offset="1" stop-color="#e3b36d"/>
+            </linearGradient>
+            <linearGradient id="fshade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14303F"/><stop offset=".7" stop-color="#14303F" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="fsea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3a6f80"/><stop offset="1" stop-color="#14303F"/>
+              <stop offset="0" stop-color="#2f7d96"/><stop offset="1" stop-color="#14303F"/>
             </linearGradient>
           </defs>
-          <rect width="640" height="250" fill="url(#fsky)"/>
-          <circle cx="520" cy="218" r="36" fill="#E8B04B" opacity=".9"/>
-          <circle cx="520" cy="218" r="58" fill="#E8B04B" opacity=".16"/>
-          <rect y="246" width="640" height="114" fill="url(#fsea)"/>
-          <rect x="502" y="248" width="36" height="108" fill="#E8B04B" opacity=".22"/>
-          <!-- Arthur's Seat -->
-          <path d="M0 250V196c30-4 56-18 84-34 18-10 30-30 52-34 16-3 26 8 40 20 22 18 52 30 84 44 30 14 60 34 80 58z" fill="#1B3C4D"/>
-          <!-- Castle Rock and the castle -->
-          <path d="M230 250c10-30 24-52 44-62 18-9 40-10 58-6 22 6 36 26 46 68z" fill="#0F2330"/>
+          <rect width="640" height="360" fill="url(#fsky)"/>
+          <rect width="640" height="360" fill="url(#fshade)"/>
+          <!-- Greek sun -->
+          <circle cx="540" cy="150" r="34" fill="#E8B04B" opacity=".95"/>
+          <circle cx="540" cy="150" r="56" fill="#E8B04B" opacity=".16"/>
+          <!-- Scotland: hills, Arthur's Seat, castle on its rock -->
+          <rect y="272" width="640" height="88" fill="url(#fsea)"/>
+          <path d="M0 300V214c40-6 70-26 104-46 18-10 30-26 50-28 16-1 26 10 40 22 24 20 54 30 86 46 18 10 30 24 36 64z" fill="#1B3C4D"/>
+          <path d="M60 300c10-38 26-62 48-74 20-10 46-11 66-6 26 7 42 34 52 80z" fill="#0F2330"/>
           <g fill="#0F2330">
-            <rect x="262" y="170" width="84" height="22"/>
-            <rect x="272" y="156" width="20" height="16"/><rect x="306" y="150" width="26" height="22"/>
-            <rect x="286" y="138" width="8" height="20"/><rect x="326" y="132" width="6" height="20"/>
-            <path d="M262 170v-6h6v6zm12 0v-6h6v6zm24 0v-6h6v6zm40 0v-6h6v6z"/>
+            <rect x="92" y="198" width="94" height="30"/>
+            <rect x="102" y="182" width="22" height="18"/><rect x="140" y="176" width="28" height="24"/>
+            <rect x="116" y="164" width="8" height="20"/><rect x="160" y="158" width="7" height="20"/>
+            <path d="M92 198v-7h7v7zm14 0v-7h7v7zm28 0v-7h7v7zm40 0v-7h7v7z"/>
           </g>
           <g fill="#E8B04B" opacity=".75">
-            <rect x="276" y="178" width="4" height="6"/><rect x="300" y="180" width="4" height="6"/><rect x="316" y="160" width="4" height="6"/><rect x="332" y="178" width="4" height="6"/>
+            <rect x="106" y="208" width="4" height="7"/><rect x="132" y="210" width="4" height="7"/><rect x="150" y="186" width="4" height="7"/><rect x="168" y="208" width="4" height="7"/>
           </g>
-          <!-- ferry crossing -->
-          <g fill="#0F2330">
-            <path d="M420 270h110l-11 18a5 5 0 0 1-4 2H435a5 5 0 0 1-4-2z"/>
-            <path d="M442 270v-12h56l10 12z"/>
-            <rect x="452" y="250" width="34" height="8" rx="2"/>
-            <rect x="464" y="242" width="8" height="9"/>
+          <!-- a wee bit of Scottish mist -->
+          <g stroke="#F4F0E6" stroke-opacity=".16" stroke-width="3" stroke-linecap="round">
+            <line x1="20" y1="250" x2="120" y2="250"/><line x1="150" y1="262" x2="250" y2="262"/>
           </g>
+          <!-- flight path from Scotland to Greece -->
+          <path d="M196 150C270 70 400 62 470 120" fill="none" stroke="#F4F0E6" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g transform="translate(474 122) rotate(28)" fill="#F4F0E6" opacity=".9"><path d="M-14 0c0-2 2-3 4-3h18c3 0 6 1 6 3s-3 3-6 3h-18c-2 0-4-1-4-3z"/><path d="M-2 -2l-6-12h4l10 12zM-2 2l-6 12h4l10-12zM-12 -1l-4-6h3l5 6z"/></g>
+          <!-- Greek island: sea, hill and whitewashed village -->
+                    <rect x="522" y="274" width="36" height="82" fill="#E8B04B" opacity=".22"/>
+          <path d="M336 274c26-8 50-26 74-42 24-12 46-20 70-16 30 6 50 30 76 58z" fill="#1B3C4D"/>
+          <g fill="#F4F0E6">
+            <rect x="380" y="246" width="22" height="16"/><rect x="408" y="236" width="18" height="18"/><rect x="432" y="228" width="24" height="20"/>
+            <rect x="462" y="240" width="20" height="16"/><rect x="420" y="258" width="24" height="14"/><rect x="488" y="254" width="20" height="14"/>
+          </g>
+          <path d="M432 228a12 12 0 0 1 24 0z" fill="#2f7fd0"/>
+          <rect x="442" y="210" width="4" height="9" fill="#F4F0E6"/>
+          <g fill="#2f7fd0"><rect x="414" y="242" width="5" height="7"/><rect x="386" y="251" width="5" height="7"/><rect x="468" y="245" width="5" height="7"/></g>
+          <!-- Scottish ground in front -->
+          <path d="M0 360V292c80-6 170-4 240 6 30 4 50 14 62 26 10 10 18 22 22 36z" fill="#0F2330"/>
           <g stroke="#5FB0C4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round">
-            <line x1="60" y1="300" x2="120" y2="300"/><line x1="560" y1="330" x2="620" y2="330"/><line x1="250" y1="338" x2="315" y2="338"/>
+            <line x1="360" y1="318" x2="410" y2="318"/><line x1="560" y1="334" x2="620" y2="334"/><line x1="450" y1="344" x2="505" y2="344"/>
           </g>
         </svg>
       </div>
@@ -119,7 +134,7 @@
 
     <a class="trip" href="rome-med.html">
       <div class="media">
-        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Mediterranean sunset with a cruise ship">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Colosseum in Rome at sunset on the left, the sea with a cruise ship, and Ibiza with palm trees and party lights on the right">
           <defs>
             <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#14303F"/><stop offset=".5" stop-color="#5d5361"/><stop offset="1" stop-color="#e0a15a"/>
@@ -127,21 +142,54 @@
             <linearGradient id="msea" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#3f7f8c"/><stop offset="1" stop-color="#14303F"/>
             </linearGradient>
+            <linearGradient id="mbeam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#F4F0E6" stop-opacity=".5"/><stop offset="1" stop-color="#F4F0E6" stop-opacity="0"/>
+            </linearGradient>
           </defs>
-          <rect width="640" height="230" fill="url(#msky)"/>
-          <circle cx="430" cy="196" r="46" fill="#E8B04B" opacity=".9"/>
-          <circle cx="430" cy="196" r="70" fill="#E8B04B" opacity=".18"/>
-          <rect y="228" width="640" height="132" fill="url(#msea)"/>
-          <rect x="410" y="230" width="40" height="126" fill="#E8B04B" opacity=".25"/>
-          <!-- cruise ship silhouette -->
+          <rect width="640" height="240" fill="url(#msky)"/>
+          <!-- Ibiza party lights -->
+          <g opacity=".7">
+            <path d="M520 222L462 40h14z" fill="url(#mbeam)"/>
+            <path d="M524 222L560 30h14z" fill="url(#mbeam)"/>
+            <path d="M528 222L620 70h12z" fill="url(#mbeam)"/>
+          </g>
+          <g fill="#F4F0E6">
+            <circle cx="90" cy="46" r="1.6" opacity=".6"/><circle cx="250" cy="30" r="1.4" opacity=".5"/><circle cx="380" cy="56" r="1.6" opacity=".55"/><circle cx="600" cy="24" r="1.4" opacity=".5"/>
+          </g>
+          <circle cx="330" cy="206" r="40" fill="#E8B04B" opacity=".9"/>
+          <circle cx="330" cy="206" r="62" fill="#E8B04B" opacity=".18"/>
+          <rect y="238" width="640" height="122" fill="url(#msea)"/>
+          <rect x="312" y="240" width="36" height="116" fill="#E8B04B" opacity=".25"/>
+          <!-- Rome: the Colosseum -->
+          <path d="M0 250V232h250v18z" fill="#1B3C4D"/>
+          <path d="M30 236V150c30-10 70-16 110-16 30 0 54 3 74 8l0 14-10 4v14l8 2v20l-6 2v38z" fill="#0F2330"/>
+          <g fill="#e0a15a" opacity=".55">
+            <rect x="42" y="208" width="9" height="16" rx="4.5"/><rect x="62" y="208" width="9" height="16" rx="4.5"/><rect x="82" y="208" width="9" height="16" rx="4.5"/><rect x="102" y="208" width="9" height="16" rx="4.5"/><rect x="122" y="208" width="9" height="16" rx="4.5"/><rect x="142" y="208" width="9" height="16" rx="4.5"/><rect x="162" y="208" width="9" height="16" rx="4.5"/><rect x="182" y="208" width="9" height="16" rx="4.5"/>
+            <rect x="42" y="184" width="9" height="15" rx="4.5"/><rect x="62" y="184" width="9" height="15" rx="4.5"/><rect x="82" y="184" width="9" height="15" rx="4.5"/><rect x="102" y="184" width="9" height="15" rx="4.5"/><rect x="122" y="184" width="9" height="15" rx="4.5"/><rect x="142" y="184" width="9" height="15" rx="4.5"/><rect x="162" y="184" width="9" height="15" rx="4.5"/><rect x="182" y="184" width="9" height="15" rx="4.5"/>
+            <rect x="42" y="161" width="9" height="14" rx="4.5"/><rect x="62" y="160" width="9" height="14" rx="4.5"/><rect x="82" y="159" width="9" height="14" rx="4.5"/><rect x="102" y="158" width="9" height="14" rx="4.5"/><rect x="122" y="158" width="9" height="14" rx="4.5"/><rect x="142" y="158" width="9" height="14" rx="4.5"/><rect x="162" y="159" width="9" height="14" rx="4.5"/><rect x="182" y="160" width="9" height="14" rx="4.5"/>
+          </g>
+          <path d="M214 156l-10 4v14l8 2v20l-6 2v38h8V150z" fill="#1B3C4D"/>
+          <!-- small cruise ship -->
           <g fill="#0F2330">
-            <path d="M120 246h150l-14 22a6 6 0 0 1-5 3H139a6 6 0 0 1-5-3l-14-22z"/>
-            <path d="M150 246v-16h74l14 16z"/>
-            <rect x="160" y="220" width="46" height="10" rx="2"/>
-            <rect x="176" y="210" width="10" height="12"/>
+            <path d="M270 268h90l-9 14a4 4 0 0 1-3 2h-66a4 4 0 0 1-3-2z"/>
+            <path d="M288 268v-10h44l8 10z"/>
+            <rect x="296" y="252" width="26" height="7" rx="2"/>
+          </g>
+          <!-- Ibiza: island, palms, club lights -->
+          <path d="M430 250c18-16 40-26 70-28 34-2 64 8 90 18 20 8 36 10 50 10z" fill="#1B3C4D"/>
+          <path d="M600 250c4-22 12-40 22-46 8 4 14 20 18 46z" fill="#0F2330"/>
+          <g fill="#0F2330">
+            <path d="M478 236c2-18 4-30 10-40l2 1c-5 10-7 22-8 39z"/>
+            <path d="M489 196c-10-6-20-6-28 0 9-2 18 0 26 4zm0 0c4-10 12-14 22-14-8 3-14 8-18 15zm0 0c10-2 18 2 24 10-8-5-16-7-23-6zm0 0c-8 0-14 4-18 12 5-6 11-9 17-10z"/>
+            <path d="M540 236c0-14-2-26-6-34l2-1c5 9 7 20 7 35z"/>
+            <path d="M535 202c-8-6-16-6-22-1 7-2 14-1 21 3zm0 0c4-8 10-11 18-11-7 3-12 7-16 13zm0 0c8-1 14 2 19 8-6-4-12-6-18-5z"/>
+          </g>
+          <g fill="#E8B04B">
+            <rect x="508" y="230" width="18" height="8" rx="2" fill="#0F2330"/>
+            <circle cx="512" cy="234" r="1.6"/><circle cx="517" cy="234" r="1.6" fill="#5FB0C4"/><circle cx="522" cy="234" r="1.6" fill="#e86b8a"/>
           </g>
           <g stroke="#5FB0C4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round">
-            <line x1="40" y1="300" x2="95" y2="300"/><line x1="500" y1="322" x2="575" y2="322"/><line x1="300" y1="336" x2="365" y2="336"/>
+            <line x1="40" y1="300" x2="95" y2="300"/><line x1="500" y1="322" x2="575" y2="322"/><line x1="200" y1="336" x2="265" y2="336"/>
           </g>
         </svg>
       </div>
